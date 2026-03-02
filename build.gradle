@@ -1,0 +1,18 @@
+plugins {
+    id 'com.example.class-change-tracker'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+// Test with incremental=true
+compileJava {
+    options.incremental = true
+    doFirst {
+        logger.lifecycle("compileJava options.incremental = ${options.incremental}")
+        logger.lifecycle("compileJava sources: ${source.files.size()} files")
+    }
+}
